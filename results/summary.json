@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-12-15 23:10:41",
+  "backend": "resnet18_cifar",
+  "feature_dim": 512,
+  "num_test_samples": 12000,
+  "num_test_classes": 20,
+  "feature_meta": {
+    "backend": "resnet18_cifar",
+    "suffix": "",
+    "dim": 512,
+    "splits": {
+      "train": {
+        "num": 38400,
+        "classes": [
+          "can",
+          "castle",
+          "wolf",
+          "bowl",
+          "trout",
+          "elephant",
+          "bridge",
+          "possum",
+          "table",
+          "otter",
+          "man",
+          "skyscraper",
+          "skunk",
+          "cattle",
+          "tiger",
+          "lizard",
+          "couch",
+          "mushroom",
+          "rose",
+          "girl",
+          "shark",
+          "maple_tree",
+          "motorcycle",
+          "dinosaur",
+          "shrew",
+          "tank",
+          "butterfly",
+          "camel",
+          "baby",
+          "bear",
+          "forest",
+          "seal",
+          "bottle",
+          "clock",
+          "pear",
+          "bicycle",
+          "plain",
+          "oak_tree",
+          "caterpillar",
+          "rocket",
+          "bed",
+          "keyboard",
+          "flatfish",
+          "lion",
+          "pickup_truck",
+          "kangaroo",
+          "dolphin",
+          "house",
+          "sunflower",
+          "ray",
+          "beetle",
+          "road",
+          "squirrel",
+          "snail",
+          "cup",
+          "tractor",
+          "bee",
+          "poppy",
+          "lawn_mower",
+          "streetcar",
+          "television",
+          "plate",
+          "sweet_pepper",
+          "lobster"
+        ]
+      },
+      "val": {
+        "num": 9600,
+        "classes": [
+          "pine_tree",
+          "aquarium_fish",
+          "wardrobe",
+          "boy",
+          "woman",
+          "willow_tree",
+          "palm_tree",
+          "rabbit",
+          "chimpanzee",
+          "train",
+          "worm",
+          "telephone",
+          "orchid",
+          "crocodile",
+          "raccoon",
+          "chair"
+        ]
+      },
+      "test": {
+        "num": 12000,
+        "classes": [
+          "hamster",
+          "orange",
+          "apple",
+          "cockroach",
+          "mouse",
+          "mountain",
+          "bus",
+          "fox",
+          "spider",
+          "snake",
+          "cloud",
+          "turtle",
+          "tulip",
+          "lamp",
+          "sea",
+          "crab",
+          "whale",
+          "porcupine",
+          "beaver",
+          "leopard"
+        ]
+      }
+    },
+    "checkpoint": "D:\\course_PPT\\grade4-1\\CV\\CourseProgram\\checkpoints\\resnet18_cifar.pt",
+    "num_classes_total": 100,
+    "split_source": "random_seed=2026"
+  },
+  "protocol": {
+    "n_way": 5,
+    "n_query": 15,
+    "shots": [
+      1,
+      5
+    ],
+    "episodes_main": 2000,
+    "episodes_ablation": 1000,
+    "episodes_robust": 1000,
+    "seed": 1234
+  },
+  "grids": {
+    "beta": [
+      0.0,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "trim": [
+      0.0,
+      0.2
+    ],
+    "tau": [
+      0.1,
+      0.2,
+      0.5
+    ],
+    "iters": [
+      1,
+      2,
+      3
+    ],
+    "corrupt_frac": [
+      0.0,
+      0.2,
+      0.4,
+      0.6
+    ]
+  },
+  "main": [
+    {
+      "shot": 1,
+      "method": "proto",
+      "method_cn": "B1 ProtoNet",
+      "acc": 65.57,
+      "ci_low": 65.09,
+      "ci_high": 66.08,
+      "episodes": 2000
+    },
+    {
+      "shot": 1,
+      "method": "robust",
+      "method_cn": "B1+M1",
+      "acc": 65.57,
+      "ci_low": 65.09,
+      "ci_high": 66.08,
+      "episodes": 2000
+    },
+    {
+      "shot": 1,
+      "method": "trans",
+      "method_cn": "B1+M2",
+      "acc": 73.16,
+      "ci_low": 72.62,
+      "ci_high": 73.7,
+      "episodes": 2000
+    },
+    {
+      "shot": 1,
+      "method": "robust+trans",
+      "method_cn": "M1+M2",
+      "acc": 73.16,
+      "ci_low": 72.62,
+      "ci_high": 73.7,
+      "episodes": 2000
+    },
+    {
+      "shot": 5,
+      "method": "proto",
+      "method_cn": "B1 ProtoNet",
+      "acc": 79.25,
+      "ci_low": 78.88,
+      "ci_high": 79.63,
+      "episodes": 2000
+    },
+    {
+      "shot": 5,
+      "method": "robust",
+      "method_cn": "B1+M1",
+      "acc": 79.12,
+      "ci_low": 78.75,
+      "ci_high": 79.49,
+      "episodes": 2000
+    },
+    {
+      "shot": 5,
+      "method": "trans",
+      "method_cn": "B1+M2",
+      "acc": 82.32,
+      "ci_low": 81.95,
+      "ci_high": 82.67,
+      "episodes": 2000
+    },
+    {
+      "shot": 5,
+      "method": "robust+trans",
+      "method_cn": "M1+M2",
+      "acc": 82.21,
+      "ci_low": 81.83,
+      "ci_high": 82.56,
+      "episodes": 2000
+    }
+  ],
+  "elapsed_sec": 171.9,
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "platform": "Windows-10-10.0.26300-SP0"
+  }
+}

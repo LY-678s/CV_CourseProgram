@@ -1,0 +1,9 @@
+shot,method,method_cn,acc,ci_low,ci_high,episodes
+1,proto,B1 ProtoNet,65.57,65.09,66.08,2000
+1,robust,B1+M1,65.57,65.09,66.08,2000
+1,trans,B1+M2,73.16,72.62,73.7,2000
+1,robust+trans,M1+M2,73.16,72.62,73.7,2000
+5,proto,B1 ProtoNet,79.25,78.88,79.63,2000
+5,robust,B1+M1,79.12,78.75,79.49,2000
+5,trans,B1+M2,82.32,81.95,82.67,2000
+5,robust+trans,M1+M2,82.21,81.83,82.56,2000
